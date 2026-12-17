@@ -280,8 +280,8 @@ optset() {
 				"${colormap[@]}" 2>/dev/null || unset val
 		;;
 		float)
-			printf -v val '%.2f' "${2%\%}" 2>/dev/null \
-				&& printf -v val '%.0f' "${val}e+2" 2>/dev/null \
+			LC_ALL=C printf -v val '%.2f' "${2%\%}" 2>/dev/null \
+				&& LC_ALL=C printf -v val '%.0f' "${val}e+2" 2>/dev/null \
 				|| unset val
 		;;
 		int)
@@ -336,7 +336,7 @@ optend() {
 			[[ ${_COMMON_OPT[${key}]} =~ ^[%@] ]] && l= || l='#'
 
 			if [[ ${_COMMON_OPT[${key}]} =~ ^[%@]?float: ]]; then
-				printf -v "_COMMON_OPT[${key}]" "%.2f" "${_COMMON_OPT[${key}]#*:}e-2"
+				LC_ALL=C printf -v "_COMMON_OPT[${key}]" "%.2f" "${_COMMON_OPT[${key}]#*:}e-2"
 			fi
 
 			if [[ ${key} == colormap ]]; then
